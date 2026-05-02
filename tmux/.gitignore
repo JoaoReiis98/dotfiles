@@ -1,0 +1,29 @@
+# Ignore tmux plugin manager plugins (if using tpm)
+plugins/
+
+# Ignore tmux resurrect save files (if using tmux-resurrect)
+resurrect/
+resurrect-*
+
+# Ignore tmux continuum auto-saved sessions
+continuum/
+
+# Ignore temporary files
+*.swp
+*.tmp
+*.bak
+*.log
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore compiled or cache files
+*.cache
+.cache/
+
+# If you want to include ONLY .tmux.conf and scripts, ignore everything else:
+#*
+#!.tmux.conf
+#!scripts/**
+

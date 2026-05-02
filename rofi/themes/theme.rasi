@@ -1,0 +1,102 @@
+* {
+    bg-col: #000;
+    bg-col-light: #313244;
+    border-col: #FFF;
+    selected-col: #313244;
+    fg-col: #cdd6f4;
+    fg-col2: #9199CB;
+    width: 600px;
+}
+
+window {
+    transparency: "real";
+    background-color: @bg-col;
+    border-color: @border-col;
+	border-width: 2px;
+}
+
+mainbox {
+    background-color: transparent;
+}
+
+inputbar {
+    children: [prompt, entry];
+    background-color: transparent;
+    padding: 2px;
+    margin: 0px 5px 0px 0px;
+}
+
+prompt {
+    padding: 10px;
+    text-color: @bg-col;
+    margin: 5px 0px 0px 5px;
+}
+
+textbox-prompt-colon {
+    expand: false;
+    str: ":";
+}
+
+entry {
+    padding: 10px;
+    margin: 5px 0px 0px 5px;
+    text-color: @fg-col;
+    background-color: @bg-col-light;
+}
+
+listview {
+    border: 0px 0px 0px;
+    padding: 6px 0px 0px;
+    margin: 10px 5px 5px 5px;
+    columns: 1;
+    lines: 8;
+    background-color: transparent;
+}
+
+element {
+    padding: 8px;
+    background-color: transparent;
+    text-color: @fg-col;
+}
+
+element-icon {
+    size: 32px;
+    padding: 0px 10px 0px 0px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: @fg-col;
+    vertical-align: 0.5;
+}
+
+element selected {
+    background-color: @border-col;
+    text-color: @bg-col;
+}
+
+element-text selected {
+    text-color: @bg-col;
+}
+
+element-icon selected {
+    background-color: transparent;
+}
+
+mode-switcher {
+    spacing: 0;
+}
+
+button {
+    padding: 10px;
+    background-color: @bg-col-light;
+    text-color: @fg-col;
+    vertical-align: 0.5;
+    horizontal-align: 0.5;
+}
+
+button selected {
+    background-color: @bg-col;
+    text-color: @fg-col2;
+}

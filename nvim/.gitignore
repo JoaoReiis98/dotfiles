@@ -1,0 +1,56 @@
+# -----------------------------
+# Neovim temp and backup files
+# -----------------------------
+# Swap files
+*.swp
+*.swo
+*.swn
+
+# Undo and backup files
+*.un~
+*.bak
+
+# Temporary files
+*~
+*.tmp
+
+# Log files
+*.log
+
+# -----------------------------
+# Plugin and package directories
+# -----------------------------
+# lazy.nvim or packer.nvim plugin directories
+pack/*/start/*
+pack/*/opt/*
+
+# Compiled packer file
+packer_compiled.lua
+
+# node_modules if using Node-based plugins
+node_modules/
+
+# -----------------------------
+# Python and Lua build artifacts
+# -----------------------------
+# Python compiled files
+*.pyc
+__pycache__/
+
+# Lua compiled files
+*.luac
+
+# -----------------------------
+# System files
+# -----------------------------
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# -----------------------------
+# Optional: ignore undo history and session files
+# -----------------------------
+*.vimundo
+Session.vim

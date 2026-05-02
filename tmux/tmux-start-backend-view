@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+
+SESSION="delversdeck"
+BASE_DIR=~/Documents/
+
+# If session exists, attach
+tmux has-session -t $SESSION 2>/dev/null
+if [ $? -eq 0 ]; then
+  tmux attach -t $SESSION
+  exit 0
+fi
+
+tmux new-session -d -s $SESSION -n "Backend" -c "$BASE_DIR/DelversDeck-AccountServer"
+tmux select-pane -T "Account Server"
+
+tmux split-window -v -c "$BASE_DIR/DelversDeck-MatchmakerInterface"
+tmux select-pane -T "Matchmaker Interface"
+
+tmux split-window -v -c "$BASE_DIR/DelversDeck-InstanceServerManager"
+tmux select-pane -T "Instance Server Manager"
+
+tmux split-window -v -c "$BASE_DIR/DelversDeck-ContentServer"
+tmux select-pane -T "Content Server"
+tmux split-window -h -c "$BASE_DIR/DelversDeck-RewardsServer"
+tmux select-pane -T "Rewards Server"
+tmux split-window -h -c "$BASE_DIR/DelversDeck-Janitor"
+tmux select-pane -T "Janitor"
+
+tmux select-pane -t $SESSION:0.1
+
+tmux split-window -h -c "$BASE_DIR/DelversDeck-MatchmakerWorker"
+tmux select-pane -T "Matchmaker Worker"
+
+tmux select-pane -t $SESSION:0.3
+
+tmux split-window -h -c "$BASE_DIR/DelversDeck-InstanceServer"
+tmux select-pane -T "Instance Server"
+
+tmux select-pane -t $SESSION:0.0
+
+tmux split-window -h -c "$BASE_DIR/DelversDeck-SocialServer"
+tmux select-pane -T "Social Server"
+
+tmux set pane-border-status top
+
+#tmux select-layout -t $SESSION:1 even-horizontal
+
+# --- Row 3: Instance ---
+# Split below Matchmaker row (pane 1 is top row, pane 2 is Matchmaker row)
+#tmux split-window -v -c "$BASE_DIR/DelversDeck-InstanceServerManager"
+#tmux select-pane -T "Instance Server Manager"
+#tmux split-window -h -c "$BASE_DIR/DelversDeck-InstanceServer"
+#tmux select-pane -T "Instance Server"
+#tmux select-layout -t $SESSION:1 even-horizontal
+
+# --- Row 4: Content ---
+# Split below Instance row
+#tmux split-window -v -c "$BASE_DIR/DelversDeck-ContentServer" -t $SESSION:1.4
+#tmux select-pane -T "Content Server"
+#tmux split-window -h -c "$BASE_DIR/DelversDeck-RewardsServer" -t $SESSION:1.5
+#tmux select-pane -T "Rewards Server"
+#tmux split-window -h -c "$BASE_DIR/DelversDeck-Janitor" -t $SESSION:1.6
+#tmux select-pane -T "Janitor"
+# tmux select-layout -t $SESSION:1 tiled
+
+# Focus top-left pane
+#tmux select-pane -t 1
+
+# Attach to session
+tmux attach -t $SESSION
+
